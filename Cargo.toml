@@ -3,7 +3,6 @@ name = "human-units"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-homepage.workspace = true
 repository.workspace = true
 documentation.workspace = true
 readme = "README.md"
@@ -29,7 +28,7 @@ iec-units = ["derive"]
 
 [dependencies]
 serde = { version = "1.0.228", features = ["derive"], optional = true }
-human-units-derive = { path = "derive", version = "=0.6.0", optional = true }
+human-units-derive = { path = "derive", version = "=0.6.1", optional = true }
 pastey = "0.2.3"
 
 [dev-dependencies]
@@ -58,10 +57,9 @@ members = [".", "derive", "human-units-tests"]
 default-members = [".", "derive", "human-units-tests"]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 license = "MIT"
-homepage = "https://github.com/igankevich/human-units"
 repository = "https://github.com/igankevich/human-units"
 documentation = "https://docs.rs/human-units"
 description = "Units serialization and formatting library designed for configuration files and command line arguments"
