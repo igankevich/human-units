@@ -3,7 +3,6 @@ name = "human-units-derive"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-homepage.workspace = true
 repository.workspace = true
 documentation.workspace = true
 description.workspace = true
@@ -19,5 +18,5 @@ default = []
 serde = []
 
 [dependencies]
-quote = "1.0.40"
-syn = "2.0.104"
+quote = "1.0.47"
+syn = "3.0.10"
