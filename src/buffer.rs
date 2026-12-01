@@ -182,6 +182,20 @@ macro_rules! parameterize {
                             Ok(())
                         });
                     }
+
+                    #[test]
+                    fn [<test_write_ $uint _powers_of_10>]() {
+                        for ilog in 0..=$uint::MAX.ilog10() {
+                            let power = (10 as $uint).pow(ilog);
+                            for number in [power - 1, power] {
+                                let expected = format!("{}", number);
+                                let mut buf = Buffer::<64>::new();
+                                buf.[<write_ $uint>](number);
+                                let actual = unsafe { buf.as_str() };
+                                assert_eq!(expected, actual, "number = {number}");
+                            }
+                        }
+                    }
                 )+
             }
         }
@@ -190,11 +204,11 @@ macro_rules! parameterize {
 
 parameterize! {
     u128, bisection_1,
-    ((1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,),
+    ((1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,),
     20,
     (20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,)),
     u64, bisection_1,
-    ((1, 2, 3, 4, 5, 6, 7, 8, 9,), 10, (10, 11, 12, 13, 14, 15, 16, 17, 18, 19,)),
+    ((1, 2, 3, 4, 5, 6, 7, 8, 9, 10,), 10, (10, 11, 12, 13, 14, 15, 16, 17, 18, 19,)),
     u32, ilog10, ((1, 2, 3, 4,), 5, (5, 6, 7, 8, 9,)),
     u16, bisection_1, ((1, 2,), 2, (3, 4,)),
 }
